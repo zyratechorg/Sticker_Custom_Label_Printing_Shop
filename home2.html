@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stickify - Custom Sticker &amp; Label Printing Shop V2</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- Tailwind CSS 3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              light: '#fff8f0',
+              dark: '#121212',
+              primary: '#ff941a',
+              primaryHover: '#e07e12',
+              secondary: '#000000',
+              secondaryHover: '#1a1a1a',
+              accent: '#ffaf4f',
+              navy: '#1a1a1d',
+            },
+            slate: {
+              50: '#fafafa',
+              100: '#f4f4f5',
+              200: '#e4e4e7',
+              300: '#d4d4d8',
+              400: '#a1a1aa',
+              500: '#71717a',
+              600: '#52525b',
+              700: '#3f3f46',
+              800: '#27272a',
+              855: '#18181b',
+              900: '#121212',
+              950: '#0a0a0a',
+              955: '#050505',
+            }
+          },
+          fontFamily: {
+            sans: ['Open Sans', 'sans-serif'],
+            outfit: ['Bebas Neue', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-955 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="glass-nav fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-md shadow-orange-500/20">
+            <i data-lucide="printer" class="w-6 h-6"></i>
+          </div>
+          <span class="font-outfit text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Stick<span class="text-brand-primary">ify</span>
+          </span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-1 rtl:space-x-reverse">
+          <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-orange-400 transition-colors">Home</a>
+          <a href="home2.html" class="px-3 py-2 rounded-lg text-sm font-semibold transition-colors text-brand-primary dark:text-orange-400">Home 2</a>
+          <a href="about.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-orange-400 transition-colors">About Us</a>
+          <a href="services.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-orange-400 transition-colors">Products</a>
+          <a href="gallery.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-orange-400 transition-colors">Sticker Gallery</a>
+          <a href="blog.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-orange-400 transition-colors">Sticker Blog</a>
+          <a href="contact.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-primary dark:text-slate-300 dark:hover:text-orange-400 transition-colors">Contact</a>
+        </div>
+
+        <!-- Desktop Utility Buttons -->
+        <div class="hidden lg:flex items-center space-x-4 rtl:space-x-reverse">
+          
+          <!-- RTL Toggle -->
+          <button class="rtl-toggle w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-655 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center" aria-label="Toggle Direction">
+            <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+          </button>
+          
+          <!-- Theme Toggle -->
+          <button class="theme-toggle w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-655 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center" aria-label="Toggle Theme">
+            <i data-lucide="sun" class="sun-icon w-5 h-5 hidden"></i>
+            <i data-lucide="moon" class="moon-icon w-5 h-5"></i>
+          </button>
+
+          <a href="signup.html" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white text-sm font-semibold hover:shadow-lg hover:shadow-orange-500/25 transition-all transform hover:-translate-y-0.5">Sign Up</a>
+        </div>
+
+        <!-- Mobile Navigation Menu Toggle Button -->
+        <div class="flex items-center space-x-3 lg:hidden rtl:space-x-reverse">
+          <button id="mobile-menu-btn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Open Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide Down Menu -->
+    <div id="mobile-menu" class="hidden absolute top-20 left-0 right-0 glass-nav shadow-lg flex-col px-4 pt-4 pb-6 space-y-3 transition-all duration-300 transform opacity-0 -translate-y-4">
+      <a href="index.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Home</a>
+      <a href="home2.html" class="px-3 py-2 rounded-lg text-base font-semibold text-brand-primary bg-orange-50/50 dark:bg-orange-955/20">Home 2</a>
+      <a href="about.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">About Us</a>
+      <a href="services.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Products</a>
+      <a href="gallery.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Sticker Gallery</a>
+      <a href="blog.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Sticker Blog</a>
+      <a href="contact.html" class="px-3 py-2 rounded-lg text-base font-medium text-slate-655 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Contact</a>
+      <div class="h-[1px] bg-slate-200 dark:bg-slate-800 my-2"></div>
+      <div class="flex items-center justify-between space-x-3 rtl:space-x-reverse pt-1 pb-2">
+        <!-- Mobile RTL Toggle -->
+        <button class="rtl-toggle flex-1 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-650 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center bg-white dark:bg-slate-900" aria-label="Toggle Direction">
+          <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+        </button>
+        <!-- Mobile Theme Toggle -->
+        <button class="theme-toggle flex-1 h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-655 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center justify-center space-x-2 bg-white dark:bg-slate-900" aria-label="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon w-4 h-4 hidden"></i>
+          <i data-lucide="moon" class="moon-icon w-4 h-4"></i>
+          <span class="text-xs font-bold tracking-wider dark:hidden">Dark Mode</span>
+          <span class="text-xs font-bold tracking-wider hidden dark:inline">Light Mode</span>
+        </button>
+      </div>
+      <div class="flex flex-col space-y-2.5">
+        <a href="signup.html" class="text-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-primary to-brand-accent text-white text-sm font-semibold shadow-md shadow-orange-500/20">Sign Up</a>
+      </div>
+      <button id="mobile-menu-close" class="absolute top-2 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="flex-grow pt-20">
+
+    <!-- 1. Split Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center py-20 overflow-hidden bg-gradient-to-tr from-brand-light via-white to-white dark:from-brand-dark dark:via-slate-950 dark:to-slate-950 text-left">
+      <div class="bubble w-96 h-96 -top-12 -left-12 opacity-30"></div>
+      <div class="bubble w-80 h-80 bottom-12 right-12 opacity-20"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Text Column -->
+          <div class="lg:col-span-7 space-y-8 animate-fade-in-up">
+            <div class="inline-flex items-center space-x-2 rtl:space-x-reverse px-3.5 py-1.5 rounded-full bg-orange-50 dark:bg-orange-950/40 text-brand-primary font-bold text-xs tracking-wider uppercase">
+              <i data-lucide="sparkles" class="w-4 h-4 animate-pulse"></i>
+              <span>Next-Level Printing v2</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-955 dark:text-white leading-[1.12] font-outfit uppercase tracking-wider">
+              Handcrafted Stickers,<br>
+              <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-primary to-brand-accent font-black">
+                Printed to Perfection
+              </span>
+            </h1>
+            
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl font-normal leading-relaxed">
+              Express your ideas, build brand awareness, or label your retail products with our high-durability, waterproof vinyl stickers. Get instant pricing below.
+            </p>
+            
+            <!-- Credentials row -->
+            <div class="flex flex-wrap gap-x-6 gap-y-3 font-medium text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              <span class="flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4 text-brand-primary fill-current"></i> 4.9/5 Rating</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4 text-brand-primary"></i> Premium Vinyl Stocks</span>
+              <span class="flex items-center gap-1.5"><i data-lucide="flame" class="w-4 h-4 text-orange-500"></i> Scratchproof Coating</span>
+            </div>
+
+            <!-- CTA Actions -->
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#weekly-specials" class="px-8 py-4 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-center font-bold shadow-lg shadow-orange-500/25 hover:shadow-orange-500/35 transition-all transform hover:-translate-y-0.5 flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                <span>Weekly Specials</span>
+              </a>
+              <a href="#weekly-specials" class="px-8 py-4 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-center font-bold hover:bg-slate-50 dark:hover:bg-slate-900 transition-all flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                <i data-lucide="tag" class="w-4 h-4 text-brand-primary"></i>
+                <span>Featured Bundles</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Column (Floating Collage) -->
+          <div class="lg:col-span-5 relative mt-8 lg:mt-0 flex justify-center">
+            <div class="relative w-full max-w-[400px] h-[400px] md:h-[450px]">
+              
+              <!-- Background glowing circle -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-brand-primary/20 to-brand-accent/20 rounded-full blur-3xl -z-10"></div>
+              
+              <!-- Main Card (Product Labels) -->
+              <div class="absolute top-4 left-4 w-72 h-80 rounded-3xl overflow-hidden shadow-2xl border border-white/50 dark:border-slate-800/50 hover:scale-102 transition-transform duration-300 z-20">
+                <img src="assets/sticker_product_labels.png" 
+                     alt="Premium Cosmetics Jar Labels" 
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                  <span class="text-xs font-bold text-orange-300 uppercase tracking-widest">Best Seller</span>
+                  <h3 class="text-lg font-bold font-outfit mt-0.5 tracking-wider">Product Labels</h3>
+                </div>
+              </div>
+
+              <!-- Overlapping Card (Laptop Stickers) -->
+              <div class="absolute bottom-4 right-2 w-52 h-60 rounded-3xl overflow-hidden shadow-xl border border-white/50 dark:border-slate-800/50 hover:scale-105 transition-transform duration-300 z-30 transform translate-y-4">
+                <img src="assets/sticker_die_cut.png" 
+                     alt="Laptop Die-Cut Vinyl Stickers" 
+                     class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 text-white">
+                  <span class="text-[10px] font-bold text-orange-300 uppercase tracking-widest">Die-Cut</span>
+                  <h4 class="text-sm font-bold font-outfit mt-0.5 tracking-wider">Custom Vinyl Sticker</h4>
+                </div>
+              </div>
+
+              <!-- Micro badge bubble -->
+              <div class="absolute top-28 right-0 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 p-3.5 rounded-2xl shadow-xl flex items-center space-x-2.5 rtl:space-x-reverse z-40 transform translate-x-4 animate-bounce">
+                <div class="w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-950 text-brand-primary flex items-center justify-center font-bold text-sm">
+                  ★
+                </div>
+                <div>
+                  <h5 class="text-xs font-black text-slate-950 dark:text-white">100% Vinyl</h5>
+                  <p class="text-[10px] text-slate-400 font-medium">Weatherproof Stock</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Custom Sticker Builder -->
+    <section id="dessert-builder" class="py-24 bg-white dark:bg-slate-900 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-brand-primary font-bold uppercase tracking-wider text-sm font-outfit">Virtual Kitchen</span>
+          <h2 class="text-3xl md:text-4xl font-bold font-outfit text-slate-900 dark:text-white">
+            Custom Sticker Builder
+          </h2>
+          <p class="text-slate-655 dark:text-slate-300 font-normal">
+            Choose your sticker type, select up to 3 material &amp; finish options, and choose dimensions or upgrades. Watch the custom quote draft live!
+          </p>
+        </div>
+
+        <!-- Builder Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left Options Panel -->
+          <div class="lg:col-span-7 space-y-8">
+            
+            <!-- Step 1: Base selection -->
+            <div class="space-y-4">
+              <h3 class="text-lg font-bold font-outfit text-slate-955 dark:text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold">1</span>
+                Select Sticker Type
+              </h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                
+                <!-- Base Option 1 -->
+                <label class="builder-base-card relative flex flex-col items-center p-4 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 cursor-pointer hover:border-brand-primary dark:hover:border-orange-455 transition-all text-center select-none">
+                  <input type="radio" name="dessert-base" value="Die-Cut Vinyl" data-price="0.15" class="sr-only" checked>
+                  <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-brand-primary flex items-center justify-center mb-3">
+                    <i data-lucide="layers" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">Die-Cut Vinyl</span>
+                  <span class="text-xs text-slate-400 font-bold mt-1">$0.15 / pc</span>
+                </label>
+
+                <!-- Base Option 2 -->
+                <label class="builder-base-card relative flex flex-col items-center p-4 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:border-brand-primary dark:hover:border-orange-455 transition-all text-center select-none">
+                  <input type="radio" name="dessert-base" value="Product Labels" data-price="0.10" class="sr-only">
+                  <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-brand-primary flex items-center justify-center mb-3">
+                    <i data-lucide="tag" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">Product Labels</span>
+                  <span class="text-xs text-slate-400 font-bold mt-1">$0.10 / pc</span>
+                </label>
+
+                <!-- Base Option 3 -->
+                <label class="builder-base-card relative flex flex-col items-center p-4 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 cursor-pointer hover:border-brand-primary dark:hover:border-orange-455 transition-all text-center select-none">
+                  <input type="radio" name="dessert-base" value="Wall Decals" data-price="4.50" class="sr-only">
+                  <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-brand-primary flex items-center justify-center mb-3">
+                    <i data-lucide="aspect-ratio" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">Wall Decals</span>
+                  <span class="text-xs text-slate-400 font-bold mt-1">$4.50 / pc</span>
+                </label>
+
+                <!-- Base Option 4 -->
+                <label class="builder-base-card relative flex flex-col items-center p-4 rounded-2xl border-2 border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/20 cursor-pointer hover:border-brand-primary dark:hover:border-orange-455 transition-all text-center select-none">
+                  <input type="radio" name="dessert-base" value="Sheet Labels" data-price="1.50" class="sr-only">
+                  <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-950/50 text-brand-primary flex items-center justify-center mb-3">
+                    <i data-lucide="printer" class="w-6 h-6"></i>
+                  </div>
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">Sheet Labels</span>
+                  <span class="text-xs text-slate-400 font-bold mt-1">$1.50 / sht</span>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- Step 2: Material combination -->
+            <div class="space-y-4">
+              <div class="flex justify-between items-center">
+                <h3 class="text-lg font-bold font-outfit text-slate-955 dark:text-white flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold">2</span>
+                  Add Materials &amp; Finishes (Max 3)
+                </h3>
+                <span id="scoop-counter" class="text-xs font-bold text-brand-primary bg-orange-50 dark:bg-orange-900/30 px-2.5 py-1 rounded-full">0/3 Selected</span>
+              </div>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                
+                <!-- Glossy -->
+                <label class="builder-scoop-card flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:bg-orange-50/20 hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-scoop" value="High-Gloss Vinyl" data-price="0.05" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">High-Gloss Vinyl</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.05</span>
+                </label>
+
+                <!-- Matte -->
+                <label class="builder-scoop-card flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:bg-orange-50/20 hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-scoop" value="Matte Vinyl" data-price="0.05" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">Matte Vinyl</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.05</span>
+                </label>
+
+                <!-- Holographic -->
+                <label class="builder-scoop-card flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:bg-orange-50/20 hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-scoop" value="Holographic Vinyl" data-price="0.15" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">Holographic Vinyl</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.15</span>
+                </label>
+
+                <!-- Clear -->
+                <label class="builder-scoop-card flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:bg-orange-50/20 hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-scoop" value="Clear Vinyl" data-price="0.10" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">Clear Vinyl</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.10</span>
+                </label>
+
+                <!-- Metallic Silver -->
+                <label class="builder-scoop-card flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:bg-orange-50/20 hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-scoop" value="Metallic Silver" data-price="0.12" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">Metallic Silver</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.12</span>
+                </label>
+
+                <!-- Kraft Paper -->
+                <label class="builder-scoop-card flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:bg-orange-50/20 hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-scoop" value="Kraft Paper" data-price="0.02" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">Kraft Paper</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.02</span>
+                </label>
+
+              </div>
+            </div>
+
+            <!-- Step 3: Upgrades & Size selection -->
+            <div class="space-y-4">
+              <h3 class="text-lg font-bold font-outfit text-slate-955 dark:text-white flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-brand-primary text-white flex items-center justify-center text-xs font-bold">3</span>
+                Select Dimensions &amp; Upgrades
+              </h3>
+              
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                
+                <!-- Topping 1 -->
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-topping" value="2x2 Dimensions" data-price="0.05" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">2" x 2" Size</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.05</span>
+                </label>
+
+                <!-- Topping 2 -->
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-topping" value="3x3 Dimensions" data-price="0.10" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">3" x 3" Size</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.10</span>
+                </label>
+
+                <!-- Topping 3 -->
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-topping" value="4x4 Dimensions" data-price="0.20" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">4" x 4" Size</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.20</span>
+                </label>
+
+                <!-- Topping 4 -->
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-topping" value="UV Matte Lamination" data-price="0.05" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">UV Matte Lamination</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$0.05</span>
+                </label>
+
+                <!-- Topping 5 -->
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-topping" value="Express Proofing" data-price="5.00" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">Express Proofing</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$5.00</span>
+                </label>
+
+                <!-- Topping 6 -->
+                <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-955/20 cursor-pointer hover:border-brand-primary transition-all select-none">
+                  <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                    <input type="checkbox" name="dessert-topping" value="Roll Dispenser Dispenser" data-price="10.00" class="rounded text-brand-primary focus:ring-brand-primary border-slate-300 w-4 h-4 cursor-pointer">
+                    <span class="text-sm font-bold text-slate-900 dark:text-white">Roll Dispenser</span>
+                  </div>
+                  <span class="text-xs font-bold text-brand-primary">+$10.00</span>
+                </label>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Custom Visual Summary Card -->
+          <div class="lg:col-span-5 lg:sticky lg:top-28">
+            <div class="glass-card p-8 rounded-3xl shadow-2xl border border-slate-200/50 dark:border-slate-800/50 flex flex-col text-left ltr:text-left rtl:text-right relative">
+              <div class="absolute top-0 right-0 w-24 h-24 bg-brand-primary/10 rounded-full blur-xl"></div>
+              
+              <h3 class="text-xl font-bold font-outfit text-slate-950 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
+                Your Custom Print Specs
+              </h3>
+
+              <!-- Summary details -->
+              <div class="space-y-5 flex-grow">
+                
+                <!-- Base -->
+                <div>
+                  <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1.5">Sticker Type</h4>
+                  <div id="summary-base-val" class="font-bold text-slate-900 dark:text-white text-base">
+                    Die-Cut Vinyl ($0.15)
+                  </div>
+                </div>
+
+                <!-- Scoops -->
+                <div>
+                  <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Material &amp; Finish</h4>
+                  <div id="summary-scoops-list" class="flex flex-wrap gap-2 text-slate-500 dark:text-slate-400 text-sm">
+                    <span class="italic">No materials selected yet.</span>
+                  </div>
+                </div>
+
+                <!-- Toppings -->
+                <div>
+                  <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Size &amp; Upgrades</h4>
+                  <div id="summary-toppings-list" class="flex flex-wrap gap-2 text-slate-500 dark:text-slate-400 text-sm">
+                    <span class="italic">No upgrades selected.</span>
+                  </div>
+                </div>
+
+                <!-- Estimated Price -->
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-5 mt-6 flex justify-between items-baseline">
+                  <span class="font-bold text-slate-950 dark:text-white text-sm">Estimated Unit Price</span>
+                  <div class="text-3xl font-black text-brand-primary font-outfit">
+                    $<span id="summary-total-price">0.15</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Action buttons -->
+              <div class="mt-8 space-y-3">
+                <button id="order-custom-btn" class="w-full py-4 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-center font-bold shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                  <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                  <span>Request Custom Quote</span>
+                </button>
+                <p class="text-[11px] text-slate-400 font-medium text-center">
+                  * Final pricing depends on batch quantity. Free digital proof included.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Featured Sticker Bundles (Carousel) -->
+    <section id="weekly-specials" class="py-24 bg-slate-50 dark:bg-slate-955 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-brand-primary font-bold uppercase tracking-wider text-sm font-outfit">Exclusive Spotlight</span>
+          <h2 class="text-3xl md:text-4xl font-bold font-outfit text-slate-900 dark:text-white">
+            Featured Sticker Bundles
+          </h2>
+          <p class="text-slate-655 dark:text-slate-300 font-normal">
+            Save on custom printing packs designed for retail branding, artists giveaways, and storefront operations.
+          </p>
+        </div>
+
+        <!-- Carousel Container -->
+        <div class="relative max-w-5xl mx-auto">
+          
+          <!-- Slide Container -->
+          <div class="relative overflow-hidden min-h-[690px] md:min-h-[380px] rounded-3xl shadow-xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
+            
+            <!-- Slide 1 (Lava Sundae) -->
+            <div class="weekly-special-slide opacity-100 duration-500 flex flex-col md:flex-row items-center w-full h-full absolute inset-0">
+              <div class="w-full md:w-1/2 h-[368px] md:h-full overflow-hidden">
+                <img src="assets/sticker_shipping_pack.png" 
+                     alt="Ultimate Brand Starter Pack" 
+                     class="w-full h-full object-cover">
+              </div>
+              <div class="w-full md:w-1/2 p-8 sm:p-12 text-left ltr:text-left rtl:text-right space-y-4">
+                <div class="inline-block bg-orange-100 dark:bg-orange-900/40 text-brand-primary font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                  Best Seller
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-outfit">
+                  Ultimate Brand Starter Pack
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
+                  A comprehensive branding kit including 250 Matte Die-Cut stickers for giveaways and 500 Glossy Roll labels for products. Perfect for small businesses looking to rebrand with high-durability stickers.
+                </p>
+                <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4 mt-2">
+                  <span class="text-xl font-bold font-outfit text-slate-900 dark:text-white">$99.99</span>
+                  <a href="contact.html" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-xs sm:text-sm font-semibold shadow-md shadow-orange-500/20">Order Special</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 (Berry Bliss) -->
+            <div class="weekly-special-slide opacity-0 duration-500 flex flex-col md:flex-row items-center w-full h-full absolute inset-0 pointer-events-none">
+              <div class="w-full md:w-1/2 h-[368px] md:h-full overflow-hidden">
+                <img src="assets/sticker_die_cut.png" 
+                     alt="Holographic Artist Special stickers" 
+                     class="w-full h-full object-cover">
+              </div>
+              <div class="w-full md:w-1/2 p-8 sm:p-12 text-left ltr:text-left rtl:text-right space-y-4">
+                <div class="inline-block bg-orange-100 dark:bg-orange-900/40 text-brand-primary font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                  Limited Batch
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-outfit">
+                  Holographic Artist Special
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
+                  Showcase your art in vibrant, color-shifting reflective colors. Includes 100 premium holographic stickers with a thick matte finish. Heavy UV matte laminate makes them 100% dishwasher safe.
+                </p>
+                <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4 mt-2">
+                  <span class="text-xl font-bold font-outfit text-slate-900 dark:text-white">$49.99</span>
+                  <a href="contact.html" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-xs sm:text-sm font-semibold shadow-md shadow-orange-500/20">Order Special</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3 (Mango Crepe) -->
+            <div class="weekly-special-slide opacity-0 duration-500 flex flex-col md:flex-row items-center w-full h-full absolute inset-0 pointer-events-none">
+              <div class="w-full md:w-1/2 h-[368px] md:h-full overflow-hidden">
+                <img src="assets/sticker_quality_checks.png" 
+                     alt="Large Format Storefront Decals" 
+                     class="w-full h-full object-cover">
+              </div>
+              <div class="w-full md:w-1/2 p-8 sm:p-12 text-left ltr:text-left rtl:text-right space-y-4">
+                <div class="inline-block bg-orange-100 dark:bg-orange-900/40 text-brand-primary font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider">
+                  Store Upgrade
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-outfit">
+                  Storefront Window Decal Kit
+                </h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-normal">
+                  Upgrade your retail front with 3 large format storefront window decals. Printed on bubble-free vinyl for dry application. Clean-peel adhesive allows easy removal with zero sticky residue.
+                </p>
+                <div class="flex items-center justify-between border-t border-slate-100 dark:border-slate-800 pt-4 mt-2">
+                  <span class="text-xl font-bold font-outfit text-slate-900 dark:text-white">$79.99</span>
+                  <a href="contact.html" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white text-xs sm:text-sm font-semibold shadow-md shadow-orange-500/20">Order Special</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Carousel Controls Buttons -->
+          <button id="prev-special-btn" class="absolute top-1/2 left-0 md:-left-6 transform -translate-y-1/2 w-12 h-12 rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-350 border border-slate-100 dark:border-slate-800 shadow-lg hover:bg-slate-50 flex items-center justify-center hover:scale-105 transition-all z-40" aria-label="Previous Slide">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+          </button>
+          <button id="next-special-btn" class="absolute top-1/2 right-0 md:-right-6 transform -translate-y-1/2 w-12 h-12 rounded-xl bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-350 border border-slate-100 dark:border-slate-800 shadow-lg hover:bg-slate-50 flex items-center justify-center hover:scale-105 transition-all z-40" aria-label="Next Slide">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+          </button>
+
+          <!-- Carousel Indicator Dots -->
+          <div class="flex justify-center items-center space-x-2 mt-6">
+            <button class="special-dot w-2.5 h-2.5 rounded-full bg-brand-primary" data-slide="0" aria-label="Slide 1"></button>
+            <button class="special-dot w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" data-slide="1" aria-label="Slide 2"></button>
+            <button class="special-dot w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. VIP Print Rewards Club Tiers -->
+    <section id="loyalty-club" class="py-24 bg-white dark:bg-slate-900 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-20 space-y-4">
+          <span class="text-brand-primary font-bold uppercase tracking-wider text-sm font-outfit">Print Rewards</span>
+          <h2 class="text-3xl md:text-4xl font-bold font-outfit text-slate-900 dark:text-white">
+            Stickify Print Rewards Club
+          </h2>
+          <p class="text-slate-655 dark:text-slate-300 font-normal">
+            Earn points with every custom sticker and label order. Reach higher status tiers to unlock custom design features, secret bulk discounts, and priority express shipping.
+          </p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Bronze Tier -->
+          <div class="glass-card p-8 rounded-3xl border-2 border-orange-600/25 bg-orange-50/5 dark:bg-orange-900/5 shadow-xl text-left ltr:text-left rtl:text-right relative overflow-hidden flex flex-col justify-between">
+            <div class="absolute -top-12 -right-12 w-28 h-28 bg-orange-600/5 rounded-full blur-2xl"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span class="text-[10px] font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest">Tier 01</span>
+                  <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white font-outfit tracking-wider">Bronze Label</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-955/40 text-orange-600 flex items-center justify-center">
+                  <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Requirement</p>
+              <div class="text-base font-black text-slate-900 dark:text-white mb-6">Free Entry (On Sign-up)</div>
+              
+              <ul class="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-6 text-sm text-slate-600 dark:text-slate-350">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-orange-600 flex-shrink-0"></i><span>Earn 1 point for every $1 spent</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-orange-600 flex-shrink-0"></i><span>Free custom sticker sheet on your birthday</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-orange-600 flex-shrink-0"></i><span>Access to standard digital print proof queue</span></li>
+              </ul>
+            </div>
+            <div class="mt-8">
+              <a href="signup.html" class="block w-full text-center py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Join Now</a>
+            </div>
+          </div>
+
+          <!-- Silver Tier (Recommended) -->
+          <div class="glass-card p-8 rounded-3xl border-2 border-brand-primary bg-orange-50/10 dark:bg-orange-900/10 shadow-2xl text-left ltr:text-left rtl:text-right relative flex flex-col justify-between transform -translate-y-2 lg:-translate-y-4">
+            <div class="absolute -top-12 -right-12 w-28 h-28 bg-brand-primary/10 rounded-full blur-2xl"></div>
+            <div class="absolute -top-3.5 right-6 bg-brand-primary text-white text-[9px] font-black tracking-widest px-4 py-1.5 rounded-full uppercase z-10 shadow-md">Popular</div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span class="text-[10px] font-bold text-brand-primary uppercase tracking-widest">Tier 02</span>
+                  <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white font-outfit tracking-wider">Silver Decal</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-955/40 text-brand-primary flex items-center justify-center">
+                  <i data-lucide="layers" class="w-6 h-6"></i>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Requirement</p>
+              <div class="text-base font-black text-slate-900 dark:text-white mb-6">Accumulate 200 Points</div>
+              
+              <ul class="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-6 text-sm text-slate-600 dark:text-slate-350">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-primary flex-shrink-0"></i><span>Earn 1.5 points for every $1 spent</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-primary flex-shrink-0"></i><span>Free matte coating upgrade on all orders</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-primary flex-shrink-0"></i><span>10% discount on large format decals</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-primary flex-shrink-0"></i><span>Invite to early product stock launches</span></li>
+              </ul>
+            </div>
+            <div class="mt-8">
+              <a href="signup.html" class="block w-full text-center py-3.5 rounded-xl bg-brand-primary hover:bg-brand-primaryHover text-white font-bold text-sm shadow-lg shadow-orange-500/25">Upgrade Status</a>
+            </div>
+          </div>
+
+          <!-- Gold Tier (VIP) -->
+          <div class="glass-card p-8 rounded-3xl border-2 border-brand-accent/25 bg-orange-50/5 dark:bg-orange-900/5 shadow-xl text-left ltr:text-left rtl:text-right relative overflow-hidden flex flex-col justify-between md:col-span-2 lg:col-span-1">
+            <div class="absolute -top-12 -right-12 w-28 h-28 bg-brand-accent/5 rounded-full blur-2xl"></div>
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span class="text-[10px] font-bold text-brand-accent uppercase tracking-widest">Tier 03</span>
+                  <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white font-outfit tracking-wider">Gold Brand VIP</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-orange-100 dark:bg-orange-955/40 text-brand-accent flex items-center justify-center">
+                  <i data-lucide="crown" class="w-6 h-6"></i>
+                </div>
+              </div>
+              <p class="text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Requirement</p>
+              <div class="text-base font-black text-slate-900 dark:text-white mb-6">Accumulate 500 Points</div>
+              
+              <ul class="space-y-3 border-t border-slate-100 dark:border-slate-800 pt-6 text-sm text-slate-600 dark:text-slate-350">
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-accent flex-shrink-0"></i><span>Earn 2 points for every $1 spent</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-accent flex-shrink-0"></i><span>Unlimited digital design layout tweaks</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-accent flex-shrink-0"></i><span>Access to wholesale bulk pricing lists</span></li>
+                <li class="flex items-center gap-2.5"><i data-lucide="check" class="w-4.5 h-4.5 text-brand-accent flex-shrink-0"></i><span>Priority queue skip &amp; free express shipping</span></li>
+              </ul>
+            </div>
+            <div class="mt-8">
+              <a href="signup.html" class="block w-full text-center py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 font-bold text-sm text-slate-800 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Join VIP Tier</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. Live Social Media Hub -->
+    <section id="social-hub" class="py-24 bg-slate-50 dark:bg-slate-955 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+          <span class="text-brand-accent font-bold uppercase tracking-wider text-sm font-outfit">Community Moments</span>
+          <h2 class="text-3xl md:text-4xl font-bold font-outfit text-slate-900 dark:text-white">
+            Shared Print Moments: #Stickify
+          </h2>
+          <p class="text-slate-655 dark:text-slate-300 font-normal">
+            Take a look at custom stickers shared by our amazing community! Post your design prints on social media using our hashtag to get featured.
+          </p>
+        </div>
+
+        <!-- Instagram Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          
+          <!-- Post 1 -->
+          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+            <img src="assets/sticker_cutting_plotter.png" alt="Customer sticker photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-slate-955/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4 text-center text-white">
+              <i data-lucide="instagram" class="w-5 h-5 text-brand-primary mb-2"></i>
+              <p class="text-[10px] font-bold">@design_emily</p>
+              <p class="text-[9px] text-slate-350 font-normal line-clamp-2 mt-1">"Vibrant vinyl prints! 🎨 #stickify"</p>
+              <div class="flex items-center space-x-2 mt-2 text-[9px] font-bold text-orange-400">
+                <span>Value 234</span>
+                <span>💬 12</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post 2 -->
+          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+            <img src="assets/sticker_product_labels.png" alt="Customer cosmetics labels" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-slate-955/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4 text-center text-white">
+              <i data-lucide="instagram" class="w-5 h-5 text-brand-primary mb-2"></i>
+              <p class="text-[10px] font-bold">@nature_cosmetics</p>
+              <p class="text-[9px] text-slate-350 font-normal line-clamp-2 mt-1">"These waterproof labels look amazing! 🌿"</p>
+              <div class="flex items-center space-x-2 mt-2 text-[9px] font-bold text-orange-400">
+                <span>Value 188</span>
+                <span>💬 9</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post 3 -->
+          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+            <img src="assets/sticker_die_cut.png" alt="Laptop stickers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-slate-955/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4 text-center text-white">
+              <i data-lucide="instagram" class="w-5 h-5 text-brand-primary mb-2"></i>
+              <p class="text-[10px] font-bold">@sticker_fanatic</p>
+              <p class="text-[9px] text-slate-350 font-normal line-clamp-2 mt-1">"Personalized my laptop with custom cuts!"</p>
+              <div class="flex items-center space-x-2 mt-2 text-[9px] font-bold text-orange-400">
+                <span>Value 312</span>
+                <span>💬 19</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post 4 -->
+          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+            <img src="assets/sticker_shipping_pack.png" alt="Customer helmet decals" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-slate-955/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4 text-center text-white">
+              <i data-lucide="instagram" class="w-5 h-5 text-brand-primary mb-2"></i>
+              <p class="text-[10px] font-bold">@rider_dan</p>
+              <p class="text-[9px] text-slate-350 font-normal line-clamp-2 mt-1">"Scratch-proof helmet stickers are awesome! 🏍"</p>
+              <div class="flex items-center space-x-2 mt-2 text-[9px] font-bold text-orange-400">
+                <span>Value 145</span>
+                <span>💬 5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post 5 -->
+          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+            <img src="assets/sticker_quality_checks.png" alt="Storefront glass decals" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-slate-955/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4 text-center text-white">
+              <i data-lucide="instagram" class="w-5 h-5 text-brand-primary mb-2"></i>
+              <p class="text-[10px] font-bold">@boutique_style</p>
+              <p class="text-[9px] text-slate-350 font-normal line-clamp-2 mt-1">"New window decals make storefront stand out."</p>
+              <div class="flex items-center space-x-2 mt-2 text-[9px] font-bold text-orange-400">
+                <span>Value 209</span>
+                <span>💬 15</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Post 6 -->
+          <div class="group relative aspect-square rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+            <img src="assets/sticker_design_precision.png" alt="Eco box branding labels" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-slate-955/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center p-4 text-center text-white">
+              <i data-lucide="instagram" class="w-5 h-5 text-brand-primary mb-2"></i>
+              <p class="text-[10px] font-bold">@eco_box</p>
+              <p class="text-[9px] text-slate-350 font-normal line-clamp-2 mt-1">"Wholesale sheets arrived! Quick and clean. 🎉"</p>
+              <div class="flex items-center space-x-2 mt-2 text-[9px] font-bold text-orange-400">
+                <span>Value 420</span>
+                <span>💬 31</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="glass-footer py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+        
+        <!-- Brand Info -->
+        <div class="md:col-span-1 lg:col-span-4 space-y-4 text-left rtl:text-right">
+          <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-md shadow-orange-550/20">
+              <i data-lucide="printer" class="w-5 h-5"></i>
+            </div>
+            <span class="font-outfit text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Stick<span class="text-brand-primary">ify</span>
+            </span>
+          </a>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+            Gourmet printing with precision contour cutting. Waterproof vinyl stickers, product labels, heavy-duty decals, and custom promotional items.
+          </p>
+          
+          <!-- Social Icons -->
+          <div class="flex items-center space-x-3 rtl:space-x-reverse pt-2">
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="Facebook">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="X (formerly Twitter)">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="LinkedIn">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="#" class="w-9 h-9 flex items-center justify-center bg-slate-100 dark:bg-slate-800 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-primary hover:text-white transition-all duration-300" aria-label="Instagram">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Menu Links -->
+        <div class="md:col-span-1 lg:col-span-2 space-y-4 text-left rtl:text-right">
+          <h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider font-outfit">Products</h4>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Custom Stickers</a></li>
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Product Labels</a></li>
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Wall Decals</a></li>
+            <li><a href="services.html" class="hover:text-brand-primary transition-colors">Bulk Packages</a></li>
+          </ul>
+        </div>
+
+        <!-- Company / Info Links -->
+        <div class="md:col-span-1 lg:col-span-2 space-y-4 text-left rtl:text-right">
+          <h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider font-outfit">Company</h4>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="index.html" class="hover:text-brand-primary transition-colors">Home V1</a></li>
+            <li><a href="home2.html" class="hover:text-brand-primary transition-colors text-brand-primary">Home V2</a></li>
+            <li><a href="about.html" class="hover:text-brand-primary transition-colors">Our Story</a></li>
+            <li><a href="gallery.html" class="hover:text-brand-primary transition-colors">Print Gallery</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacts and Hours -->
+        <div class="md:col-span-1 lg:col-span-4 space-y-4 text-left rtl:text-right">
+          <h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider font-outfit">Contact &amp; Hours</h4>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li class="flex items-center space-x-2.5 rtl:space-x-reverse">
+              <i data-lucide="phone" class="w-4 h-4 text-brand-primary flex-shrink-0"></i>
+              <span>+1 (800) 555-STICK</span>
+            </li>
+            <li class="flex items-center space-x-2.5 rtl:space-x-reverse">
+              <i data-lucide="mail" class="w-4 h-4 text-brand-primary flex-shrink-0"></i>
+              <span class="break-all">hello@stickify.com</span>
+            </li>
+            <li class="flex items-center space-x-2.5 rtl:space-x-reverse">
+              <i data-lucide="clock" class="w-4 h-4 text-brand-primary flex-shrink-0"></i>
+              <span>Mon - Fri: 9:00 AM - 6:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright row -->
+      <div class="footer-copyright pt-8 border-t flex flex-col sm:flex-row items-center justify-between text-xs sm:text-sm font-medium">
+        <p>&copy; 2026 Stickify. All rights reserved.</p>
+        <div class="flex items-center space-x-4 rtl:space-x-reverse mt-4 sm:mt-0">
+          <a href="#" class="hover:text-slate-900 dark:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="hover:text-slate-900 dark:text-white transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="main.js"></script>
+
+  <!-- Script for Interactive Sticker Builder & Specials Carousel -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initCustomStickerBuilder();
+      initSpecialsCarousel();
+    });
+
+    // --- Interactive Custom Sticker Builder ---
+    function initCustomStickerBuilder() {
+      const baseRadios = document.querySelectorAll('input[name="dessert-base"]');
+      const scoopChecks = document.querySelectorAll('input[name="dessert-scoop"]');
+      const toppingChecks = document.querySelectorAll('input[name="dessert-topping"]');
+      
+      const summaryBaseVal = document.getElementById('summary-base-val');
+      const summaryScoopsList = document.getElementById('summary-scoops-list');
+      const summaryToppingsList = document.getElementById('summary-toppings-list');
+      const summaryTotalPrice = document.getElementById('summary-total-price');
+      const scoopCounter = document.getElementById('scoop-counter');
+      const orderCustomBtn = document.getElementById('order-custom-btn');
+
+      // Update callback
+      function updateSummary() {
+        let total = 0;
+
+        // 1. Get Sticker Type
+        let selectedBaseText = "Die-Cut Vinyl";
+        let basePrice = 0.15;
+        baseRadios.forEach(radio => {
+          if (radio.checked) {
+            selectedBaseText = radio.value;
+            basePrice = parseFloat(radio.dataset.price);
+          }
+        });
+        total += basePrice;
+        summaryBaseVal.textContent = `${selectedBaseText} ($${basePrice.toFixed(2)})`;
+
+        // 2. Get Materials (limit to 3 checked)
+        let checkedScoops = [];
+        scoopChecks.forEach(check => {
+          if (check.checked) {
+            checkedScoops.push(check.value);
+            total += parseFloat(check.dataset.price);
+          }
+        });
+        scoopCounter.textContent = `${checkedScoops.length}/3 Selected`;
+
+        // Manage checkbox disabled state if max limit reached
+        scoopChecks.forEach(check => {
+          if (!check.checked) {
+            check.disabled = checkedScoops.length >= 3;
+            // style parent card opacity if disabled
+            check.closest('.builder-scoop-card').classList.toggle('opacity-50', checkedScoops.length >= 3);
+            check.closest('.builder-scoop-card').classList.toggle('cursor-not-allowed', checkedScoops.length >= 3);
+          } else {
+            check.disabled = false;
+            check.closest('.builder-scoop-card').classList.remove('opacity-50', 'cursor-not-allowed');
+          }
+        });
+
+        if (checkedScoops.length > 0) {
+          summaryScoopsList.innerHTML = checkedScoops.map(name => `
+            <span class="px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-900/40 text-brand-primary font-bold text-xs">
+              + ${name}
+            </span>
+          `).join('');
+        } else {
+          summaryScoopsList.innerHTML = '<span class="italic text-slate-400 dark:text-slate-500">No materials selected yet.</span>';
+        }
+
+        // 3. Get Upgrades
+        let checkedToppings = [];
+        toppingChecks.forEach(check => {
+          if (check.checked) {
+            checkedToppings.push(check.value);
+            total += parseFloat(check.dataset.price);
+          }
+        });
+
+        if (checkedToppings.length > 0) {
+          summaryToppingsList.innerHTML = checkedToppings.map(name => `
+            <span class="px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-900/40 text-brand-primary font-bold text-xs">
+              + ${name}
+            </span>
+          `).join('');
+        } else {
+          summaryToppingsList.innerHTML = '<span class="italic text-slate-400 dark:text-slate-500">No upgrades selected.</span>';
+        }
+
+        // 4. Update Price
+        summaryTotalPrice.textContent = total.toFixed(2);
+      }
+
+      // Add listeners
+      baseRadios.forEach(radio => radio.addEventListener('change', updateSummary));
+      scoopChecks.forEach(check => check.addEventListener('change', updateSummary));
+      toppingChecks.forEach(check => check.addEventListener('change', updateSummary));
+
+      // Order request click
+      if (orderCustomBtn) {
+        orderCustomBtn.addEventListener('click', () => {
+          // Create custom pop-up success alert
+          const alertBox = document.createElement('div');
+          alertBox.className = 'fixed bottom-8 left-8 right-8 md:left-auto md:right-8 bg-slate-900 text-white p-4.5 rounded-2xl shadow-2xl border border-orange-500/25 flex items-center space-x-3.5 rtl:space-x-reverse max-w-sm z-50 animate-fade-in-up';
+          alertBox.innerHTML = `
+            <div class="w-10 h-10 rounded-xl bg-brand-primary flex items-center justify-center text-white flex-shrink-0">
+              <i data-lucide="check-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-bold font-outfit text-white">Custom Print Spec Drafted!</h4>
+              <p class="text-xs text-slate-300 font-normal">Your custom sticker specifications are saved. Please submit these details in our enquiry form for a quick quote.</p>
+            </div>
+          `;
+          document.body.appendChild(alertBox);
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+          
+          setTimeout(() => {
+            alertBox.classList.add('opacity-0', 'translate-y-4');
+            setTimeout(() => alertBox.remove(), 400);
+          }, 3500);
+        });
+      }
+
+      // Run initially
+      updateSummary();
+    }
+
+    // --- Weekly Specials Carousel ---
+    function initSpecialsCarousel() {
+      const slides = document.querySelectorAll('.weekly-special-slide');
+      const dots = document.querySelectorAll('.special-dot');
+      const prevBtn = document.getElementById('prev-special-btn');
+      const bgNextBtn = document.getElementById('next-special-btn');
+      
+      let currentIndex = 0;
+
+      function goToSlide(index) {
+        // Ensure index wraps
+        if (index < 0) index = slides.length - 1;
+        if (index >= slides.length) index = 0;
+
+        currentIndex = index;
+
+        slides.forEach((slide, i) => {
+          if (i === currentIndex) {
+            slide.classList.remove('opacity-0', 'pointer-events-none');
+            slide.classList.add('opacity-100');
+          } else {
+            slide.classList.add('opacity-0', 'pointer-events-none');
+            slide.classList.remove('opacity-100');
+          }
+        });
+
+        // Update dots
+        dots.forEach((dot, i) => {
+          if (i === currentIndex) {
+            dot.classList.add('bg-brand-primary');
+            dot.classList.remove('bg-slate-300', 'dark:bg-slate-700');
+          } else {
+            dot.classList.remove('bg-brand-primary');
+            dot.classList.add('bg-slate-300', 'dark:bg-slate-700');
+          }
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      }
+      if (bgNextBtn) {
+        bgNextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+      }
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => goToSlide(i));
+      });
+    }
+  </script>
+
+</body>
+</html>
