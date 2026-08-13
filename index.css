@@ -489,10 +489,90 @@ details.faq-item[open] summary .faq-chevron {
   transform: rotate(180deg);
 }
 
-/* --- Hero height adjustment at 1440px --- */
+/* --- Hero height adjustment for responsiveness (768px, 1024px, 1440px) --- */
+@media (min-width: 768px) {
+  .page-hero {
+    padding-top: 10rem !important;
+    padding-bottom: 10rem !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-hero {
+    padding-top: 13rem !important;
+    padding-bottom: 13rem !important;
+  }
+}
+
 @media (min-width: 1440px) {
   .page-hero {
-    padding-top: 9.5rem !important;
-    padding-bottom: 9.5rem !important;
+    padding-top: 16.5rem !important;
+    padding-bottom: 16.5rem !important;
   }
+}
+
+/* --- Global Font Style Consistency (Consistently load fonts for all elements) --- */
+html, body, button, input, select, textarea {
+  font-family: 'Open Sans', sans-serif !important;
+}
+
+h1, h2, h3, h4, h5, h6, .font-outfit {
+  font-family: 'Bebas Neue', sans-serif !important;
+}
+
+/* --- High Contrast Gray Text Overrides (Fixes contrast issues globally) --- */
+.text-slate-900 { color: #0f172a !important; }
+.text-slate-800 { color: #1f2937 !important; }
+.text-slate-700 { color: #374151 !important; }
+.text-slate-655 { color: #4b5563 !important; }
+.text-slate-600 { color: #4b5563 !important; }
+.text-slate-550 { color: #52525b !important; }
+.text-slate-500 { color: #52525b !important; }
+.text-slate-450 { color: #52525b !important; }
+.text-slate-400 { color: #52525b !important; }
+
+/* Dark Mode Overrides */
+.dark .text-slate-900, .dark .dark\:text-white { color: #ffffff !important; }
+.dark .text-slate-800, .dark .dark\:text-slate-100 { color: #f3f4f6 !important; }
+.dark .text-slate-700, .dark .dark\:text-slate-200 { color: #e5e7eb !important; }
+.dark .text-slate-655, .dark .text-slate-600, .dark .dark\:text-slate-300 { color: #e5e7eb !important; }
+.dark .text-slate-550, .dark .text-slate-500, .dark .dark\:text-slate-400 { color: #d1d5db !important; }
+.dark .text-slate-450, .dark .text-slate-400 { color: #9ca3af !important; }
+
+/* --- Global Button & Link Hover Styles --- */
+a, button {
+  transition: all 0.25s ease-in-out;
+}
+
+/* Links default hover color */
+a:hover:not([class*="bg-"]):not([class*="btn"]):not(.group) {
+  color: #ff941a !important; /* Brand primary */
+}
+.dark a:hover:not([class*="bg-"]):not([class*="btn"]):not(.group) {
+  color: #ffaf4f !important; /* Brand accent */
+}
+
+/* Ensure button and link text remains readable on hover */
+a[class*="bg-brand-primary"]:hover,
+a[class*="bg-gradient-"]:hover,
+a.bg-brand-primary:hover,
+button[class*="bg-brand-primary"]:hover,
+button[class*="bg-gradient-"]:hover,
+button.bg-brand-primary:hover {
+  color: #ffffff !important;
+  opacity: 0.95;
+  filter: brightness(1.08) contrast(1.05);
+  transform: translateY(-1px);
+}
+
+/* General button hovers */
+button:hover,
+a.btn:hover,
+.glass-card button:hover {
+  filter: brightness(1.08) contrast(1.05);
+  transform: translateY(-1px);
+}
+
+button:active, a.btn:active {
+  transform: translateY(1px);
 }
