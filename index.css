@@ -518,6 +518,7 @@ html, body, button, input, select, textarea {
 
 h1, h2, h3, h4, h5, h6, .font-outfit {
   font-family: 'Bebas Neue', sans-serif !important;
+  font-weight: 400 !important; /* Bebas Neue is naturally bold, prevent synthetic bolding */
 }
 
 /* --- High Contrast Gray Text Overrides (Fixes contrast issues globally) --- */
@@ -575,4 +576,72 @@ a.btn:hover,
 
 button:active, a.btn:active {
   transform: translateY(1px);
+}
+
+/* ============================================================
+   Typography Standardisation (Matching Homepage Sizes & Weights)
+   ============================================================ */
+h1 {
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-size: 2.25rem !important; /* text-4xl */
+  font-weight: 400 !important; /* Bebas Neue is naturally bold, prevent double-bolding */
+  letter-spacing: 0.05em !important; /* tracking-wider */
+  text-transform: uppercase !important;
+  line-height: 1.15 !important;
+}
+@media (min-width: 640px) {
+  h1 {
+    font-size: 3rem !important; /* text-5xl */
+  }
+}
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 3.75rem !important; /* text-6xl */
+  }
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif !important;
+  font-size: 1.875rem !important; /* text-3xl */
+  font-weight: 400 !important; /* Bebas Neue is naturally bold, prevent double-bolding */
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+}
+@media (min-width: 768px) {
+  h2 {
+    font-size: 2.25rem !important; /* text-4xl */
+  }
+}
+
+/* Ensure standard section description paragraphs follow Home page's paragraph styles (base size) */
+main p:not(.text-xs):not(.text-sm):not(.text-lg):not(.text-xl):not(.font-medium):not(.text-\[11px\]):not(.italic) {
+  font-family: 'Open Sans', sans-serif !important;
+  font-size: 1rem !important; /* text-base */
+  font-weight: 400 !important; /* font-normal */
+  line-height: 1.625 !important; /* leading-relaxed */
+}
+
+/* Ensure list items inside main content are consistent (matching homepage products list) */
+main ul li:not(.navbar-nav li):not(#mobile-menu li), 
+main ol li {
+  font-family: 'Open Sans', sans-serif !important;
+  font-size: 0.75rem !important; /* text-xs */
+  font-weight: 500 !important; /* font-medium */
+}
+@media (min-width: 640px) {
+  main ul li:not(.navbar-nav li):not(#mobile-menu li), 
+  main ol li {
+    font-size: 0.875rem !important; /* text-sm */
+  }
+}
+
+/* Fix contrast issue for "Our Commitment to Quality Prints" section text in Light Mode */
+#quality-commitment .text-slate-400 {
+  color: #cbd5e1 !important; /* light gray (slate-300) for contrast on dark bg */
+}
+#quality-commitment .text-slate-350 {
+  color: #cbd5e1 !important;
+}
+#quality-commitment .text-slate-300 {
+  color: #cbd5e1 !important; /* light gray (slate-300) */
 }
