@@ -645,3 +645,28 @@ main ol li {
 #quality-commitment .text-slate-300 {
   color: #cbd5e1 !important; /* light gray (slate-300) */
 }
+
+/* Fix contrast issue for "Featured Bundles" secondary button in Split Hero Section on hover */
+.hero-secondary-btn {
+  transition: all 0.3s ease !important;
+}
+
+/* Light Mode Hover */
+.hero-secondary-btn:hover {
+  background-color: #121212 !important; /* slate-900 */
+  color: #ffffff !important; /* white text */
+  border-color: #121212 !important;
+}
+.hero-secondary-btn:hover i {
+  color: #ffffff !important; /* white icon */
+}
+
+/* Dark Mode Hover */
+.dark .hero-secondary-btn:hover {
+  background-color: #ffffff !important; /* white background */
+  color: #121212 !important; /* slate-900 text */
+  border-color: #ffffff !important;
+}
+.dark .hero-secondary-btn:hover i {
+  color: #121212 !important; /* slate-900 icon */
+}
