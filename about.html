@@ -6,7 +6,8 @@
   <title>Stickify - About Our Story &amp; Print Experts</title>
   
   <!-- Favicon -->
-  <link class="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
   
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="index.css">
@@ -65,11 +66,11 @@
       <div class="flex items-center justify-between h-20">
         
         <!-- Logo -->
-        <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-md shadow-orange-500/20">
-            <i data-lucide="printer" class="w-6 h-6"></i>
+        <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse group">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-lg shadow-orange-500/25 group-hover:scale-105 transition-transform duration-300">
+            <i data-lucide="printer" class="w-7 h-7"></i>
           </div>
-          <span class="font-outfit text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <span class="font-outfit text-3xl sm:text-4xl font-extrabold tracking-wider text-slate-900 dark:text-white group-hover:text-brand-primary transition-colors">
             Stick<span class="text-brand-primary">ify</span>
           </span>
         </a>
@@ -167,44 +168,78 @@
     </section>
 
     <!-- 2. Rebranded Story Section -->
-    <section class="py-16 bg-white dark:bg-slate-900">
+    <section class="py-16 sm:py-20 bg-white dark:bg-slate-900">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
           <!-- Text story -->
           <div class="lg:col-span-7 space-y-6 text-left ltr:text-left rtl:text-right">
             <span class="text-brand-primary font-semibold uppercase tracking-wider text-sm">Established in 2016</span>
-            <h2 class="text-2xl sm:text-3xl font-bold font-outfit text-slate-900 dark:text-white leading-snug">
+            <h2 class="text-3xl sm:text-4xl font-bold font-outfit text-slate-900 dark:text-white leading-tight">
               Delivering Premium Custom Printing For Over A Decade
             </h2>
-            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-              Stickify was founded with a singular mission: to create a premium, accessible custom sticker shop where businesses, artists, and creators can get high-precision prints. Our founder, Rebecca, noticed a gap in the market for heavy-duty, outdoor-durable stickers that are both affordable and beautifully die-cut. She set out to change that, importing state-of-the-art print plotters and sourcing waterproof vinyl stocks.
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+              Stickify was founded with a singular mission: to make premium, precision custom sticker printing accessible to creators and brands worldwide. Equipped with industrial-grade plotters and weatherproof vinyl, we convert your custom graphic artwork into durable, vibrant stickers built to stand out.
             </p>
             
-            <!-- Value bullets -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-slate-100 dark:border-slate-800">
-              <div>
-                <h4 class="font-bold text-slate-900 dark:text-white text-base">Premium UV Vinyl</h4>
-                <p class="text-xs text-slate-400 mt-1 font-normal">Printed on thick weatherproof vinyl that withstands sunlight, wind, and water.</p>
+            <!-- Value bullets with visual images and enhanced typography -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+              <div class="group space-y-3">
+                <div class="relative overflow-hidden rounded-xl h-28 border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <img src="assets/sticker_vinyl_waterproof.png" alt="Premium UV Vinyl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+                  <span class="absolute bottom-2 left-2 text-[10px] uppercase tracking-wider text-white font-bold bg-brand-primary/90 px-2 py-0.5 rounded">Weatherproof</span>
+                </div>
+                <h4 class="font-bold font-outfit text-slate-900 dark:text-white text-lg sm:text-xl tracking-wide">Premium UV Vinyl</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed">Printed on thick weatherproof vinyl that withstands intense sunlight, wind, and water.</p>
               </div>
-              <div>
-                <h4 class="font-bold text-slate-900 dark:text-white text-base">Laser Die-Cutting</h4>
-                <p class="text-xs text-slate-400 mt-1 font-normal">High-tech plotter blades outline shapes precisely for clean, easy-peeling borders.</p>
+
+              <div class="group space-y-3">
+                <div class="relative overflow-hidden rounded-xl h-28 border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <img src="assets/sticker_die_cut.png" alt="Laser Die-Cutting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+                  <span class="absolute bottom-2 left-2 text-[10px] uppercase tracking-wider text-white font-bold bg-brand-primary/90 px-2 py-0.5 rounded">High Precision</span>
+                </div>
+                <h4 class="font-bold font-outfit text-slate-900 dark:text-white text-lg sm:text-xl tracking-wide">Laser Die-Cutting</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed">High-tech plotter blades outline shapes precisely for clean, easy-peeling custom borders.</p>
               </div>
-              <div>
-                <h4 class="font-bold text-slate-900 dark:text-white text-base">Eco-Solvent Inks</h4>
-                <p class="text-xs text-slate-400 mt-1 font-normal">We use environmentally friendly solvent inks for rich color gradients and fine details.</p>
+
+              <div class="group space-y-3">
+                <div class="relative overflow-hidden rounded-xl h-28 border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <img src="assets/sticker_eco_printing.png" alt="Eco-Solvent Inks" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent"></div>
+                  <span class="absolute bottom-2 left-2 text-[10px] uppercase tracking-wider text-white font-bold bg-brand-primary/90 px-2 py-0.5 rounded">Vibrant Color</span>
+                </div>
+                <h4 class="font-bold font-outfit text-slate-900 dark:text-white text-lg sm:text-xl tracking-wide">Eco-Solvent Inks</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed">Environmentally friendly solvent inks delivering rich color gradients and sharp details.</p>
               </div>
             </div>
           </div>
 
-          <!-- Image -->
+          <!-- Dual Composite Image Showcase -->
           <div class="lg:col-span-5 relative">
-            <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand-primary to-brand-accent opacity-10 blur-xl dark:opacity-20"></div>
-            <div class="relative glass-card p-3 rounded-3xl shadow-xl">
-              <img src="assets/sticker_cutting_plotter.png" 
-                   alt="Modern high precision sticker printer plotters" 
-                   class="rounded-2xl w-full h-auto aspect-[4/3] lg:h-[340px] lg:aspect-auto object-cover object-center">
+            <div class="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-brand-primary to-brand-accent opacity-15 blur-2xl dark:opacity-25"></div>
+            
+            <div class="relative space-y-4">
+              <!-- Main Plotter Image Card -->
+              <div class="glass-card p-3 rounded-3xl shadow-xl overflow-hidden group">
+                <img src="assets/sticker_cutting_plotter.png" 
+                     alt="Modern high precision sticker printer plotters" 
+                     class="rounded-2xl w-full h-auto aspect-[4/3] lg:h-[320px] object-cover object-center group-hover:scale-102 transition-transform duration-500">
+              </div>
+              
+              <!-- Floating Overlapping Badge & Sub-Image Card -->
+              <div class="sm:absolute sm:-bottom-6 sm:-left-6 sm:max-w-xs glass-card p-3 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-800 flex items-center space-x-3 rtl:space-x-reverse bg-white/95 dark:bg-slate-900/95">
+                <img src="assets/sticker_quality_checks.png" alt="Quality inspection" class="w-16 h-16 rounded-xl object-cover flex-shrink-0 shadow-md">
+                <div>
+                  <div class="flex items-center space-x-1 text-amber-500 text-xs font-bold mb-0.5">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 fill-brand-primary text-white"></i>
+                    <span>100% Inspected</span>
+                  </div>
+                  <h5 class="text-xs font-bold text-slate-900 dark:text-white font-outfit">Guaranteed Durability</h5>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Inspected for color, stick, and clean edge finish.</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -465,11 +500,11 @@
         
         <!-- Brand Info -->
         <div class="md:col-span-1 lg:col-span-4 space-y-4 text-left rtl:text-right">
-          <a href="index.html" class="flex items-center space-x-2 rtl:space-x-reverse">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-md shadow-orange-550/20">
-              <i data-lucide="printer" class="w-5 h-5"></i>
+          <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse group">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-primary to-brand-accent flex items-center justify-center text-white shadow-lg shadow-orange-500/25 group-hover:scale-105 transition-transform duration-300">
+              <i data-lucide="printer" class="w-7 h-7"></i>
             </div>
-            <span class="font-outfit text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <span class="font-outfit text-3xl sm:text-4xl font-extrabold tracking-wider text-slate-900 dark:text-white group-hover:text-brand-primary transition-colors">
               Stick<span class="text-brand-primary">ify</span>
             </span>
           </a>
